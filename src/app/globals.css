@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #06140f;
+  --color-night-soft: #0c211a;
+  --color-brand: #003f36;
+  --color-leaf: #2f7d57;
+  --color-cream: #fef2bb;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-wide: var(--font-archivo), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-night);
+  }
+
+  body {
+    color: #fff;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-cream);
+    color: var(--color-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
+
+/* Wide, heavy lettering taken from the brand guide */
+@utility display {
+  font-family: var(--font-wide);
+  font-stretch: 125%;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
