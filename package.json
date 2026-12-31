@@ -2,18 +2,32 @@
   "name": "ppp-creative-media",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "npm run db:migrate && npm run db:seed && next build",
     "start": "next start",
-    "lint": "next lint"
+    "payload": "payload",
+    "db:migrate": "payload migrate",
+    "db:seed": "payload run src/seed/index.ts",
+    "generate": "payload generate:types && payload generate:importmap"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "^3.97.0",
+    "@payloadcms/email-resend": "^3.97.0",
+    "@payloadcms/next": "^3.97.0",
+    "@payloadcms/richtext-lexical": "^3.97.0",
+    "@payloadcms/storage-vercel-blob": "^3.97.0",
+    "@payloadcms/ui": "^3.97.0",
     "framer-motion": "^15.0.3",
+    "graphql": "^16.16.0",
     "lucide-react": "^0.469.0",
-    "next": "^15.1.3",
+    "next": "^16.5.3",
+    "payload": "^3.97.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",

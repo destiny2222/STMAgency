@@ -63,3 +63,77 @@
   letter-spacing: -0.02em;
   line-height: 0.95;
 }
+
+/* Text written in the blog editor */
+.post-body {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: rgb(255 255 255 / 0.9);
+
+  > * + * {
+    margin-top: 1rem;
+  }
+
+  > p:first-child {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  h2,
+  h3 {
+    font-family: var(--font-wide);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-cream);
+  }
+
+  h2 {
+    margin-top: 3rem;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+  }
+
+  h3 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  li::marker {
+    color: var(--color-cream);
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--color-cream);
+    overflow-wrap: anywhere;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--color-cream);
+    padding-left: 1.25rem;
+    font-weight: 600;
+  }
+
+  img {
+    height: auto;
+    border-radius: 1.5rem;
+  }
+}

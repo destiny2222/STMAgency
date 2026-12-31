@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PILLARS, PILLARS_INTRO } from "@/data/site";
 
-const STYLES = [
-  { panel: "bg-cream text-brand", image: "/brand/brand-cap.jpg" },
-  { panel: "bg-leaf text-white", image: "/brand/brand-bag.jpg" },
-  { panel: "bg-white text-brand", image: "/brand/media-outlet.jpg" },
-];
+const PANELS = ["bg-cream text-brand", "bg-leaf text-white", "bg-white text-brand"];
 
-export function Pillars() {
+type Props = {
+  intro: string;
+  pillars: { title: string; text: string; points: string[]; image: string }[];
+};
+
+export function Pillars({ intro, pillars }: Props) {
   const [active, setActive] = useState(0);
 
   return (
@@ -18,10 +18,10 @@ export function Pillars() {
       <h2 className="display px-5 text-[clamp(2.5rem,8vw,7.5rem)] sm:px-10">
         Our <span className="whitespace-nowrap text-cream">three Ps</span>
       </h2>
-      <p className="mt-6 max-w-2xl px-5 text-lg font-medium text-white/80 sm:px-10 lg:text-xl">{PILLARS_INTRO}</p>
+      <p className="mt-6 max-w-2xl px-5 text-lg font-medium text-white/80 sm:px-10 lg:text-xl">{intro}</p>
 
       <div className="mt-12 flex flex-col gap-3 px-3 sm:px-6 lg:h-[42rem] lg:flex-row">
-        {PILLARS.map((pillar, i) => {
+        {pillars.map((pillar, i) => {
           const open = i === active;
           return (
             <article
@@ -30,7 +30,7 @@ export function Pillars() {
               onFocus={() => setActive(i)}
               onClick={() => setActive(i)}
               tabIndex={0}
-              className={`relative flex min-w-0 cursor-pointer flex-col justify-between gap-8 overflow-hidden rounded-3xl p-7 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:basis-0 lg:p-7 xl:p-9 ${STYLES[i].panel} ${
+              className={`relative flex min-w-0 cursor-pointer flex-col justify-between gap-8 overflow-hidden rounded-3xl p-7 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:basis-0 lg:p-7 xl:p-9 ${PANELS[i % PANELS.length]} ${
                 open ? "lg:grow-[2.4]" : "lg:grow"
               }`}
             >
@@ -39,7 +39,7 @@ export function Pillars() {
                   open ? "scale-100" : "lg:scale-75"
                 }`}
               >
-                <Image src={STYLES[i].image} alt="" fill sizes="288px" className="object-cover" />
+                <Image src={pillar.image} alt="" fill sizes="288px" className="object-cover" />
               </div>
 
               <div>

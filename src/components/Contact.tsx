@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { CONTACT_EMAIL, SERVICES } from "@/data/site";
 
 const FIELD =
   "mt-1 w-full border-b-2 border-brand/30 bg-transparent py-3 text-lg text-brand outline-none focus:border-brand";
 
-export function Contact() {
+type Props = { email: string; text: string; services: string[] };
+
+export function Contact({ email, text, services }: Props) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
 
@@ -36,13 +37,13 @@ export function Contact() {
 
   return (
     <section id="contact" className="rounded-t-[2.5rem] bg-cream px-5 py-24 text-brand sm:px-10 lg:py-36">
-      <h2 className="display text-[clamp(2.75rem,11vw,11rem)]">Let&apos;s talk</h2>
+      <h1 className="display text-[clamp(2.75rem,11vw,11rem)]">Let&apos;s talk</h1>
 
       <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_1.6fr]">
         <div className="text-lg font-medium">
-          <p className="max-w-sm">Tell us what you are working on and where you want more enquiries.</p>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="mt-6 inline-block break-all font-bold underline underline-offset-8">
-            {CONTACT_EMAIL}
+          <p className="max-w-sm">{text}</p>
+          <a href={`mailto:${email}`} className="mt-6 inline-block break-all font-bold underline underline-offset-8">
+            {email}
           </a>
         </div>
 
@@ -66,8 +67,8 @@ export function Contact() {
             <label className="text-sm font-bold sm:col-span-2">
               What do you need help with?
               <select name="service" className={FIELD}>
-                {SERVICES.map((s) => (
-                  <option key={s.title}>{s.title}</option>
+                {services.map((service) => (
+                  <option key={service}>{service}</option>
                 ))}
                 <option>Not sure yet</option>
               </select>
@@ -88,7 +89,7 @@ export function Contact() {
                 {error && (
                   <>
                     {error} You can also email{" "}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a>.
+                    <a href={`mailto:${email}`} className="underline underline-offset-4">{email}</a>.
                   </>
                 )}
               </p>

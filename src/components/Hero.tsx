@@ -4,13 +4,13 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const LINES = [
-  { text: "We build", className: "text-white" },
-  { text: "brands", className: "text-cream" },
-  { text: "people choose", className: "text-white" },
-];
+type Props = {
+  headline: { text: string; highlight?: boolean | null }[];
+  intro: string;
+  image: { src: string; alt: string };
+};
 
-export function Hero() {
+export function Hero({ headline, intro, image }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "start 0.1"] });
   // The hexagon from the logo opens out into a full picture as you scroll.
@@ -37,9 +37,9 @@ export function Hero() {
         </motion.div>
 
         <h1 className="display relative text-[clamp(2.6rem,8.2vw,8rem)]">
-          {LINES.map((line, i) => (
-            <span key={line.text} className="block overflow-hidden pb-[0.06em]">
-              <span className={`rise block ${line.className}`} style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
+          {headline.map((line, i) => (
+            <span key={i} className="block overflow-hidden pb-[0.06em]">
+              <span className={`rise block ${line.highlight ? "text-cream" : "text-white"}`} style={{ animationDelay: `${0.1 + i * 0.12}s` }}>
                 {line.text}
               </span>
             </span>
@@ -47,15 +47,15 @@ export function Hero() {
         </h1>
 
         <p className="relative mt-8 max-w-xl text-lg text-white/75 sm:text-xl">
-          A full-service marketing agency based in Manchester, working with businesses in the UK and around the world.
+          {intro}
         </p>
       </div>
 
       <div ref={frame} className="px-3 sm:px-6">
         <motion.div style={{ clipPath }} className="relative h-[44svh] overflow-hidden sm:h-[88svh]">
           <Image
-            src="/brand/office.jpg"
-            alt="Reception desk in front of a green wall with the PPP Creative Media logo"
+            src={image.src}
+            alt={image.alt}
             fill
             priority
             sizes="100vw"

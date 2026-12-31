@@ -1,6 +1,4 @@
-import { CONTACT_EMAIL, SERVICES } from "@/data/site";
-
-const HELP_OPTIONS = [...SERVICES.map((s) => s.title), "Not sure yet"];
+import { getServices, getSettings } from "@/lib/content";
 
 function clean(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -20,7 +18,8 @@ export async function POST(request: Request) {
   const name = clean(data.name, 100).replace(/\s+/g, " ");
   const email = clean(data.email, 200);
   const message = clean(data.message, 5000);
-  const service = HELP_OPTIONS.includes(data.service as string) ? data.service : "Not sure yet";
+  const { services } = await getServices();
+  const service = services.find(({ title }) => title === data.service)?.title ?? "Not sure yet";
 
   if (!name || !message || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
     return Response.json({ error: "Please fill in your name, a valid email address and a message." }, { status: 400 });
@@ -38,7 +37,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM || "PPP website <onboarding@resend.dev>",
-        to: [process.env.CONTACT_TO || CONTACT_EMAIL],
+        to: [process.env.CONTACT_TO || (await getSettings()).email],
         reply_to: email,
         subject: `Website enquiry from ${name}: ${service}`,
         text: `Name: ${name}\nEmail: ${email}\nNeeds help with: ${service}\n\n${message}`,

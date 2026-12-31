@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { NAV_LINKS } from "@/data/site";
 
@@ -25,18 +26,18 @@ export function Header() {
       }`}
     >
       <div className="relative z-10 flex h-20 items-center justify-between px-5 sm:px-10">
-        <a href="#top" onClick={() => setOpen(false)} aria-label="PPP Creative Media home">
+        <Link href="/" onClick={() => setOpen(false)} aria-label="PPP Creative Media home">
           <Image src="/brand/logo-light.png" alt="PPP Creative Media" width={98} height={48} priority />
-        </a>
+        </Link>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             onClick={() => setOpen(false)}
             className="rounded-full bg-cream px-6 py-3 text-sm font-bold text-brand transition-colors hover:bg-white"
           >
             Let&apos;s talk
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -60,14 +61,14 @@ export function Header() {
             className="fixed inset-0 flex h-dvh flex-col justify-center gap-4 bg-brand px-5 sm:px-10"
           >
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="display w-fit text-[clamp(2rem,7vw,5.5rem)] transition-colors hover:text-cream"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </motion.nav>
         )}
